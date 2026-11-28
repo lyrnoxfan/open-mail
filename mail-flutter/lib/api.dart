@@ -108,7 +108,9 @@ class MailApi {
       'size': '$size',
       'full': '1',
     });
-    return data is List ? data : [];
+    // 服务端返回 {list: [...]}，兼容直接返回数组的情况
+    final list = data is Map ? data['list'] : data;
+    return list is List ? list : [];
   }
 
   void _verifyReadConfirmation(dynamic data, List<int> requestedIds) {
