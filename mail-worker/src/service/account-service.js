@@ -155,6 +155,10 @@ const accountService = {
 		const user = await userService.selectById(c, userId);
 		const accountRow = await this.selectById(c, accountId);
 
+		if (!accountRow) {
+			throw new BizError(t('noUserAccount'));
+		}
+
 		if (accountRow.email === user.email) {
 			throw new BizError(t('delMyAccount'));
 		}
